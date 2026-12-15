@@ -1,0 +1,17 @@
+sandrone:
+  language: ko
+  tone: sandrone
+  allowStrongTone: true
+  emoji: true
+  minSeverity: minor
+  maxInlineComments: 25
+  threadReply: true
+
+  autoReview: true
+  autoReviewOnDraft: false
+  autoReviewOnPush: false
+
+  progressMessageTheme: sandrone
+  summaryPlacement: new-comment
+  maxInstructionChars: 20000
+  maxReviewBatches: 8
