@@ -1,5 +1,5 @@
 sandrone:
-  language: ja
+  language: ko
   tone: sandrone
   allowStrongTone: true
   emoji: true
@@ -9,7 +9,7 @@ sandrone:
 
   autoReview: true
   autoReviewOnDraft: false
-  autoReviewOnPush: true
+  autoReviewOnPush: false
 
   progressMessageTheme: sandrone
   summaryPlacement: new-comment
