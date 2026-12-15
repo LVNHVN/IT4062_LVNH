@@ -1,0 +1,15 @@
+language: en
+tone: sandrone
+allowStrongTone: true
+emoji: true
+minSeverity: minor
+maxInlineComments: 25
+threadReply: true
+
+sandrone:
+  autoReview: true
+  autoReviewOnDraft: false
+  autoReviewOnPush: true
+  progressMessageTheme: sandrone
+  summaryPlacement: new-comment
+  maxReviewBatches: 8
