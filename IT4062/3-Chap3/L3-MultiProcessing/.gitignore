@@ -1,0 +1,17 @@
+bin/
+*.o
+*.dSYM/
+
+fork
+ex1
+ex2
+ex3
+/ex4
+/ex5
+/exercise1
+/exercise2
+
+forking_server
+forking_html
+/html_preforking
+/preforking_server

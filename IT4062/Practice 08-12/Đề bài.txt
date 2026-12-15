@@ -1,0 +1,36 @@
+Xây dựng chương trình Client–Server bằng C sử dụng TCP Socket quản lý bãi đỗ xe gồm 20 vị trí (1–20). Mỗi vị trí có trạng thái FREE hoặc OCCUPIED.
+Danh sách username/password được khởi tạo sẵn trên Server. Server phải hỗ trợ tối đa 32 client đồng thời.
+Giao thức
+
+Client gửi:
+COMMAND [PARAMETER...]
+Server trả về:
+<CODE> <STATUS> [PAYLOAD]
+Các lệnh
+
+Lệnh Chức năng
+LOGIN <user> <pass> Đăng nhập
+LIST Xem danh sách vị trí
+PARK <slot> Chiếm vị trí
+LEAVE <slot> Trả vị trí
+MY_SLOT Xem vị trí đang chiếm
+QUIT Thoát
+Mã phản hồi
+
+Code Status Ý nghĩa
+200 OK Thành công
+400 BAD_REQUEST Lệnh/tham số không hợp lệ
+401 UNAUTHORIZED Lỗi đăng nhập/chưa đăng nhập
+409 CONFLICT Không thể thực hiện do trạng thái hiện tại
+500 SERVER_ERROR Lỗi Server
+Ví dụ:
+LOGIN user01 123456 -> 200 OK PARK 5 -> 200 OK 5 PARK 5 -> 409 CONFLICT SLOT_OCCUPIED LIST -> 200 OK 1:FREE,2:FREE,3:OCCUPIED,...,20:FREE MY_SLOT -> 200 OK 5 LEAVE 5 -> 200 OK 5
+Yêu cầu
+
+Phải LOGIN trước khi thao tác với bãi xe.
+Một tài khoản chỉ đăng nhập trên một client và chỉ được chiếm một vị trí.
+Client chỉ được LEAVE vị trí của mình.
+Khi QUIT hoặc mất kết nối, Server phải giải phóng tài khoản và vị trí.
+Server phải xử lý tối đa 32 client đồng thời bằng pthread, select(), poll() hoặc tương đương.
+Khi nhiều client cùng PARK một vị trí, chỉ một client được thành công.
+Sinh viên cài đặt server.c và client.c. Không yêu cầu database, file hoặc giao diện đồ họa.

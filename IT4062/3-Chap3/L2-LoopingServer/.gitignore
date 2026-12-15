@@ -1,0 +1,6 @@
+bin/
+*.o
+*.dSYM/
+html
+/html (old)
+/http_file_server
